@@ -5,6 +5,11 @@ import { NCO_RANKS, OFFICER_RANKS, OFFICER_RANK_TITLE, roleForRank } from "../li
 import { normName } from "../lib/format";
 
 /* ---------- Login ---------- */
+/* Valid password = current month (2 digits) + last 2 digits of current year, e.g. 1226 for Dec 2026 */
+function currentPassword(d = new Date()){
+  return String(d.getMonth()+1).padStart(2,"0") + String(d.getFullYear()).slice(-2);
+}
+
 export function Login({ onLogin }){
   const [name,setName] = useState("");
   const [id,setId] = useState("");
@@ -20,6 +25,7 @@ export function Login({ onLogin }){
     if (full.split(" ").length < 2 || full.replace(/[\s-]/g,"").length < 4) return setErr("אנא הזן/י שם מלא: שם פרטי ושם משפחה.");
     if (!/^\d{4,9}$/.test(id)) return setErr("אנא הזן/י מספר אישי תקין (ספרות בלבד).");
     if (!/^\d{4}$/.test(pw)) return setErr("אנא הזן/י סיסמה בת 4 ספרות בדיוק.");
+    if (pw !== currentPassword()) return setErr("סיסמה שגויה");
     if (!role) return setErr("אנא בחר/י דרגה.");
     setErr(""); setBusy(true);
     setTimeout(()=>onLogin({ id, name:name.replace(/\s+/g," ").trim(), rank, role }), 500);
@@ -100,7 +106,7 @@ export function Login({ onLogin }){
               </div>
             </label>
             {role && <div className="route"><Icon n={role==="officer"?"officer":"patrol"}/>הכניסה תוביל ל<b>{role==="officer"?"טרמינל קצין מאשר":"מודול שוטר שטח"}</b></div>}
-            <div className="lnote">גרסת הדגמה: כל מספר אישי וסיסמה בת 4 ספרות יתקבלו.</div>
+            <div className="lnote">גרסת הדגמה: כל מספר אישי יתקבל, אך נדרשת סיסמה תקינה.</div>
 
             {err && <div className="alert err" role="alert"><Icon n="alert"/>{err}</div>}
             <button className="btn btn-go" type="submit" disabled={busy}>
