@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../../components/icons";
-import { Footer, Legend } from "../../components/ui";
+import { Footer } from "../../components/ui";
 import { ANGLES, EVENT_LABEL, STEPS } from "../../lib/constants";
 import { destValue, fmtCoord, isNoPlate, plateDigits, plateValue } from "../../lib/format";
 import { StepPhotos } from "./StepPhotos";
@@ -19,10 +19,10 @@ export function ReportWizard({ onSubmit, step, setStep, initial, user }){
 
   const photoCount = ANGLES.filter(a=>photos[a.key]).length;
   const plateOk = [7,8].includes(plateDigits(d.plate).length);
-  const locOk = !!d.loc || d.address.trim().length>=4;
+  const locOk = d.address.trim().length>=4;
   const missing = [
     [ photoCount<4 && `${4-photoCount} תמונות` ],
-    [ (!d.noPlate && plateDigits(d.plate) && !plateOk) && "מספר רישוי חלקי", (isNoPlate(d) && (d.noPlateReason||"").trim().length<3) && "סיבה להיעדר לוחית", !locOk && "מיקום", !d.presence && "נוכחות בזירה", !d.make && "יצרן", !d.model && "דגם", !d.color && "צבע" ],
+    [ (!d.noPlate && plateDigits(d.plate) && !plateOk) && "מספר רישוי חלקי", (isNoPlate(d) && (d.noPlateReason||"").trim().length<3) && "סיבה להיעדר לוחית", !locOk && "כתובת", !d.presence && "נוכחות בזירה", !d.make && "יצרן", !d.model && "דגם", !d.color && "צבע" ],
     [ d.eventNo.trim().length<3 && EVENT_LABEL, destValue(d).length<2 && "יעד גרירה", !d.reason && "עילת גרירה" ],
   ].map(a=>a.filter(Boolean));
   const canNext = missing[step].length===0;
@@ -32,21 +32,20 @@ export function ReportWizard({ onSubmit, step, setStep, initial, user }){
     if (!canNext) return;
     setSending(true);
     setTimeout(()=>onSubmit({ ...d, draft:{...d}, photos, plate: plateValue(d), dest: destValue(d),
-      location: d.address.trim() || fmtCoord(d.loc),
+      location: d.address.trim(),
       coords: d.loc ? fmtCoord(d.loc) : "", gps: !!d.loc && !d.loc.demo,
     }), 900);
   }
 
   return (<>
     <div className="wrap">
-      <div className="toprow">
-        {step>0 ? <button className="backlink back-top" onClick={()=>goTo(step-1)} disabled={sending}><Icon n="prev"/>חזרה ל{STEPS[step-1]}</button> : <span/>}
-        <Legend/>
-      </div>
+      {step>0 && <div className="toprow">
+        <button className="backlink back-top" onClick={()=>goTo(step-1)} disabled={sending}><Icon n="prev"/>חזרה ל{STEPS[step-1]}</button>
+      </div>}
       {initial && <div className="edit-banner" role="status"><Icon n="edit"/><span>עריכת בקשה <b className="refx">{initial.ref}</b>. השליחה בוטלה. אנא תקן/י ושלח/י מחדש לבדיקת קצין.</span></div>}
       <div key={step} className={"pane "+dir}>
         {step===0 && <StepPhotos photos={photos} setPhotos={setPhotos}/>}
-        {step===1 && <StepVehicle d={d} set={set} hasFront={!!photos.front}/>}
+        {step===1 && <StepVehicle d={d} set={set} front={photos.front?.url}/>}
         {step===2 && <StepReason d={d} set={set} photos={photos} goTo={goTo} user={user}/>}
       </div>
       <Footer/>

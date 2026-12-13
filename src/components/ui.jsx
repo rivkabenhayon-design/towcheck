@@ -20,8 +20,6 @@ export function HeadFacts({ r, dark }){
   );
 }
 
-export const Legend = () => <p className="legend"><span className="req">*</span> שדה חובה | שדות ללא כוכבית הינם רשות</p>;
-
 /* ---------- Command bar + step strip ---------- */
 export function Clock(){
   const [t,setT] = useState(new Date());

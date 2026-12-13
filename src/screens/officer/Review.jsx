@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Icon, SignIcon } from "../../components/icons";
-import { Footer, HeadFacts, Legend, Opt, Panel, PlateTag, StatusPill } from "../../components/ui";
+import { Footer, HeadFacts, Opt, Panel, PlateTag, StatusPill } from "../../components/ui";
 import { ANGLES, PRESENCE, REJECT_CHIPS, STATUS, reasonLabel } from "../../lib/constants";
 import { fmtDateTime, userLabel } from "../../lib/format";
 
@@ -39,7 +39,6 @@ export function Review({ r, user, onBack, onDecide, onSummary }){
       <div className="pane fwd">
         <div className="toprow">
           <button className="backlink" onClick={onBack}><Icon n="prev"/>חזרה ליומן</button>
-          {pending && <Legend/>}
         </div>
         <div className="rhead">
           <div className="r1"><span className="ref">{r.ref}</span><StatusPill s={r.status}/></div>

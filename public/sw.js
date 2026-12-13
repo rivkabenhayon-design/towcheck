@@ -1,6 +1,6 @@
 // TowCheck service worker: keeps the app shell available offline.
 // Bump VERSION on every release so phones pick up the new files.
-const VERSION = "towcheck-v1";
+const VERSION = "towcheck-v2";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])));
@@ -16,7 +16,10 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== "GET" || u.origin !== location.origin) return;
+  // live lookups (address, plate recognition) always go to the network
+  if (u.pathname.startsWith("/api/")) return;
   // pages: network first (fresh version), cache as fallback when offline
   if (req.mode === "navigate") {
     e.respondWith(

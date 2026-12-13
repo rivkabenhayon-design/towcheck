@@ -512,8 +512,6 @@ textarea.inp{resize:vertical;min-height:104px;line-height:1.5;font-weight:500}
 .plate-guide .pg-ic .ic{width:19px;height:19px;stroke-width:2.2}
 .req{color:var(--bad);font-weight:800;font-size:1.05em;margin-inline-start:3px}
 .opt-tag{display:inline-block;font-family:var(--sans);font-weight:700;color:var(--muted);font-size:12px;line-height:1.4;margin-inline-start:6px;background:var(--pearl-2);border-radius:99px;padding:1px 9px;vertical-align:1px}
-.legend{margin:0;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border-radius:99px;padding:6px 14px;justify-self:start;box-shadow:var(--sh-card)}
-.lc-body .legend{box-shadow:none;background:var(--pearl-2)}
 .no-plate{display:inline-block;font-weight:700;font-size:13px;line-height:1.4;background:var(--pearl-2);color:#5a3a00;border:1.5px dashed #c9a43a;border-radius:6px;padding:2px 8px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;cursor:pointer;background:var(--pearl-2);border-radius:var(--r);padding:12px 14px;min-height:52px}
 .chk input{width:22px;height:22px;accent-color:var(--fire);flex:none;margin:0}
@@ -597,10 +595,7 @@ textarea.inp{resize:vertical;min-height:104px;line-height:1.5;font-weight:500}
 
 /* top row: back + legend */
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
-.toprow .legend{margin:0}
 .back-top{box-shadow:var(--sh-card),inset 0 0 0 2px var(--fire-2)}
-.legend{font-size:12.5px;padding:6px 12px;box-shadow:none;background:transparent;color:var(--muted)}
-.legend .req{font-size:1.2em}
 
 /* every callout shares one shape */
 .guide,.edit-banner,.plate-guide,.route,.alert,.demo-users,.callinfo{border-radius:var(--callout-r)}
@@ -654,3 +649,8 @@ label.f,.f{gap:7px;font-size:14px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:380px){.two{grid-template-columns:minmax(0,1fr)}.steps .t{font-size:12px}.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}.photos{gap:10px}}
+
+/* gps: readable street address instead of coordinates */
+.coords b.addr{font-family:var(--display);font-size:16px;font-weight:700;direction:rtl;text-align:right;white-space:normal;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
+.coords b.addr .spin{width:15px;height:15px}
+.icon-btn:disabled{opacity:.5;cursor:default}
