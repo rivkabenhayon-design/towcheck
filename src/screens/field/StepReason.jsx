@@ -19,17 +19,15 @@ export function StepReason({ d, set, photos, goTo, user }){
       <label className="f" htmlFor="dest"><span>יעד גרירה – לאן הרכב מופנה<Req/></span>
         <div className="ifield">
           <span className="lic night"><Icon n="tow"/></span>
-          <select id="dest" className="inp" value={d.dest} onChange={e=>set({dest:e.target.value})}>
-            <option value="" disabled>בחירת יעד…</option>
-            {DESTS.map(x=><option key={x} value={x}>{x==="אחר" ? "אחר (הזנה חופשית)" : x}</option>)}
-          </select>
+         <input
+      id="dest"
+      className="inp"
+      placeholder="לדוגמה: מגרש עירוני, רחוב התעשייה 5"
+      value={d.dest}
+      onChange={e=>set({dest:e.target.value})}
+    />
         </div>
       </label>
-      {d.dest==="אחר" && (
-        <label className="f" htmlFor="dest-other"><span>פירוט היעד<Req/></span>
-          <input id="dest-other" className="inp" placeholder="לדוגמה: מגרש עירוני, רחוב התעשייה 5" value={d.destOther} onChange={e=>set({destOther:e.target.value.slice(0,80)})}/>
-        </label>
-      )}
     </Panel>
     <h3 className="sec-title"><span className="pic"><Icon n="hook"/></span>עילת גרירה<Req/></h3>
     <div className="reasons" role="radiogroup" aria-label="עילת גרירה">
