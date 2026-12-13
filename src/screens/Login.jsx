@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../components/icons";
-import { Legend, Req } from "../components/ui";
+import { Req } from "../components/ui";
 import { NCO_RANKS, OFFICER_RANKS, OFFICER_RANK_TITLE, roleForRank } from "../lib/constants";
 import { normName } from "../lib/format";
 
@@ -73,7 +73,6 @@ export function Login({ onLogin }){
         <form className="login-card" onSubmit={submit} noValidate>
           <div className="lc-head"><Icon n="officer"/><h2>כניסה למערכת</h2><span className="code">AUTH</span></div>
           <div className="lc-body">
-            <Legend/>
             <label className="f" htmlFor="fullname"><span>שם מלא<Req/></span>
               <div className="ifield">
                 <span className="lic night"><Icon n="user"/></span>
